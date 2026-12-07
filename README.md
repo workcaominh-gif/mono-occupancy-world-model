@@ -4,7 +4,57 @@ A 3D semantic-occupancy world model for nuScenes that sees the road through **on
 
 ## Demo
 
-![Stage B-fuse on nuScenes val scenes](media/stageB_fuse1_step40000_demo.gif)
+<!-- inline-videos -->
+These play right here on GitHub (smaller copies; the full-quality files are in `media/`).
+
+**Stage B-fuse (temporal memory), checkpoint at step 40,000** ([full-quality file](media/stageB_fuse1_step40000_demo.mp4))
+
+https://github.com/user-attachments/assets/51c2f986-ecd5-4cfe-86ab-18829fbd298c
+
+**Stage A, one camera, 12 Hz, checkpoint at step 78,000 (the reported best is step 77,000)** ([full-quality file](media/stageA_step78000_demo.mp4))
+
+https://github.com/user-attachments/assets/2a737237-2150-484d-8751-77894dad6e43
+
+**VAE + latent forecaster, final model, input = true past maps (upper bound), +0.5 to +3 s** ([full-quality file](media/forecast_gt_input_final.mp4))
+
+https://github.com/user-attachments/assets/30db34ef-8f70-4d26-844c-698094fde899
+
+**same forecaster fed with our camera-based maps (the weak case, see Results)** ([full-quality file](media/forecast_camera_input_final.mp4))
+
+https://github.com/user-attachments/assets/e8368b3d-8444-4f3e-8145-11ea11821559
+
+**the V0.0 reproduction demo: 3 val scenes, 3 s camera blackout, per-frame mIoU (the blackout test the model did not pass)** ([full-quality file](media/v00_camera_blackout.mp4))
+
+https://github.com/user-attachments/assets/fe723b27-c07d-4b45-90b0-9588b7609b0d
+
+**first Stage C: forecast, path and brake head from the fused map** ([full-quality file](media/stageC_forecast_from_fused.mp4))
+
+https://github.com/user-attachments/assets/89b57d20-e173-4cd1-a9df-191b28ec0b1e
+
+**VAE + forecaster, input is our camera-based maps** ([full-quality file](media/forecast_camera_input.mp4))
+
+https://github.com/user-attachments/assets/724cf5a1-38bc-43a4-b809-4c3717738c4c
+
+**Stage A, one camera, 3 val scenes, truth vs prediction** ([full-quality file](media/stageA_nuscenes_val.mp4))
+
+https://github.com/user-attachments/assets/1def1f71-2aaf-4519-bc2e-12b286a5097f
+
+**Stage A vs Stage A + learned memory, flicker chart** ([full-quality file](media/stageB_fuse_memory.mp4))
+
+https://github.com/user-attachments/assets/539e1d3a-fec6-48ac-b6cb-2971a815b1f6
+
+**same forecaster, input is the true past maps (upper bound)** ([full-quality file](media/forecast_gt_input.mp4))
+
+https://github.com/user-attachments/assets/75b055ed-515e-40a8-8f1a-b6efd6d53693
+
+**Stage A on a Ho Chi Minh City phone drive (the author's own recording, no ground truth)** ([full-quality file](media/vn_q1_occupancy.mp4))
+
+https://github.com/user-attachments/assets/43d7ea3c-f018-4866-858e-c6b5bada2065
+
+**Stage A on a highway near Vung Tau (the author's own recording, no ground truth)** ([full-quality file](media/vn_vungtau_highway_occupancy.mp4))
+
+https://github.com/user-attachments/assets/f52defdb-6108-4c07-a42b-809d98953e45
+
 
 Hero video: [media/stageB_fuse1_step40000_demo.mp4](media/stageB_fuse1_step40000_demo.mp4). Stage B-fuse (frozen Stage A plus the learned fusion layer) from one front camera on nuScenes val scenes, shown at the full 12 Hz camera rate (the extra frames come from the nuScenes-mini sweeps of scenes that are in our val split). The checkpoint is the fuse1 run at training step 40,000, the closest rendered step to the reported best (step 38,000, 20.70 mIoU, see Results). Footage: nuScenes (CC BY-NC-SA 4.0, credit nuScenes).
 
@@ -21,11 +71,9 @@ These four files are on the owner's cloud drive and are copied into `media/` by 
 
 Also in `media/` (earlier, 2 Hz renders):
 
-![Stage C forecast preview](media/stageC_forecast_preview.gif)
 
 The GIF is a preview of `media/stageC_forecast_from_fused.mp4` (first Stage C design, see "How it works"). Top row: fused map now and the forecast at +1, +2, +3 s. Bottom row: the lidar-based truth.
 
-![Forecast from camera maps](media/forecast_camera_preview.gif)
 
 Preview of `media/forecast_camera_input.mp4` (VAE + latent forecaster reading the camera-based maps).
 
