@@ -4,6 +4,23 @@ A 3D semantic-occupancy world model for nuScenes that sees the road through **on
 
 ## Demo
 
+![Stage B-fuse on nuScenes val scenes](media/stageB_fuse1_step40000_demo.gif)
+
+Hero video: [media/stageB_fuse1_step40000_demo.mp4](media/stageB_fuse1_step40000_demo.mp4). Stage B-fuse (frozen Stage A plus the learned fusion layer) from one front camera on nuScenes val scenes, shown at the full 12 Hz camera rate (the extra frames come from the nuScenes-mini sweeps of scenes that are in our val split). The checkpoint is the fuse1 run at training step 40,000, the closest rendered step to the reported best (step 38,000, 20.70 mIoU, see Results). Footage: nuScenes (CC BY-NC-SA 4.0, credit nuScenes).
+
+### More demos
+
+| Video | What it shows | Footage |
+|---|---|---|
+| [stageA_step78000_demo.mp4](media/stageA_step78000_demo.mp4) | Stage A, one camera, 12 Hz, checkpoint at step 78,000 (the reported best is step 77,000) | nuScenes val scenes |
+| [forecast_gt_input_final.mp4](media/forecast_gt_input_final.mp4) | VAE + latent forecaster, final model, input = true past maps (upper bound), +0.5 to +3 s | nuScenes val scenes |
+| [forecast_camera_input_final.mp4](media/forecast_camera_input_final.mp4) | same forecaster fed with our camera-based maps (the weak case, see Results) | nuScenes val scenes |
+| [v00_camera_blackout.mp4](media/v00_camera_blackout.mp4) | the V0.0 reproduction demo: 3 val scenes, 3 s camera blackout, per-frame mIoU (the blackout test the model did not pass) | nuScenes val scenes |
+
+These four files are on the owner's cloud drive and are copied into `media/` by the release script (`media/DRIVE_MEDIA_WANTED.txt`). Captions are taken from the cloud index and file names; the step numbers follow the run folders (unverified for the 12 Hz series).
+
+Also in `media/` (earlier, 2 Hz renders):
+
 ![Stage C forecast preview](media/stageC_forecast_preview.gif)
 
 The GIF is a preview of `media/stageC_forecast_from_fused.mp4` (first Stage C design, see "How it works"). Top row: fused map now and the forecast at +1, +2, +3 s. Bottom row: the lidar-based truth.
@@ -12,8 +29,6 @@ The GIF is a preview of `media/stageC_forecast_from_fused.mp4` (first Stage C de
 
 Preview of `media/forecast_camera_input.mp4` (VAE + latent forecaster reading the camera-based maps).
 
-All videos (nuScenes val scenes are rendered occupancy maps; the two Vietnam clips are the owner's own phone drives):
-
 | Video | What it shows |
 |---|---|
 | [stageA_nuscenes_val.mp4](media/stageA_nuscenes_val.mp4) | Stage A, one camera, 3 val scenes, truth vs prediction |
@@ -21,8 +36,8 @@ All videos (nuScenes val scenes are rendered occupancy maps; the two Vietnam cli
 | [stageC_forecast_from_fused.mp4](media/stageC_forecast_from_fused.mp4) | first Stage C: forecast, path and brake head from the fused map |
 | [forecast_camera_input.mp4](media/forecast_camera_input.mp4) | VAE + forecaster, input is our camera-based maps |
 | [forecast_gt_input.mp4](media/forecast_gt_input.mp4) | same forecaster, input is the true past maps (upper bound) |
-| [vn_q1_occupancy.mp4](media/vn_q1_occupancy.mp4) | Stage A on a Ho Chi Minh City phone drive (no ground truth) |
-| [vn_vungtau_highway_occupancy.mp4](media/vn_vungtau_highway_occupancy.mp4) | Stage A on a highway near Vung Tau (no ground truth) |
+| [vn_q1_occupancy.mp4](media/vn_q1_occupancy.mp4) | Stage A on a Ho Chi Minh City phone drive (the author's own recording, no ground truth) |
+| [vn_vungtau_highway_occupancy.mp4](media/vn_vungtau_highway_occupancy.mp4) | Stage A on a highway near Vung Tau (the author's own recording, no ground truth) |
 
 The first Vietnam clip has a caption burned into the video that names a training run directory; it is the Stage A checkpoint at step 77,000.
 A browsable version of the videos with the captions is in `docs/index.html` (it loads `../media/`, so serve the repository root, for example `python -m http.server` and open `/docs/`).
@@ -153,7 +168,7 @@ python wm_occ/forecast_eval.py work/runs/wm_occ/forecast/best.pt --vae work/runs
 
 The scripts take their arguments from `--help`; capitalised names are your own paths (see `release/CHECKPOINTS.md` for the checkpoint names). The commands in steps 3 to 5 were run on rented GPU machines with wrapper shell scripts that are not included; they have not been re-run from this repository layout (unverified).
 
-Runs on a laptop without data (self-contained Stage A model):
+Runs on a laptop without data (self-contained Stage A model). Checked on 7 December 2026 on a Mac (Python 3.11, torch 2.15.0, CPU) in a clean shell:
 
 ```bash
 pip install -r requirements-phone.txt
@@ -162,9 +177,20 @@ python scripts/smoke_stageA.py --weights release/stageA_front_r50_ema_step56000_
 cd phone && python -m pytest tests -q                                             # 4 tests of the CUDA-op replacements
 ```
 
+Expected output of the first command: `parameters (M): 50.97` and `logits (64000, 18) occupied voxels (class 1..16): 1331` (the voxel count depends on the random initial weights). With the release weights (download `stageA_front_r50_ema_step56000_fp32.safetensors` from the GitHub Release, see Checkpoints, and put it in `release/`): `<All keys matched successfully>`, then `parameters (M): 50.97` and a different occupied-voxel count (529 for the synthetic input). The tests print `4 passed`.
+
 ## Checkpoints
 
-Weights are not in git. See [release/CHECKPOINTS.md](release/CHECKPOINTS.md). One Stage A checkpoint (EMA, step 56,000, 51 M parameters, fp32 safetensors, 212 MB) exists on the author's Mac and is prepared for release under CC BY-NC-SA 4.0 (trained on nuScenes). The best Stage A (step 77,000), Stage B-fuse and Stage C weights are on cloud storage and still to be copied; the candidate names are in `release/DRIVE_CHECKPOINTS_WANTED.txt`.
+Weights are not in git. They are assets of the GitHub Release [v1.0](https://github.com/workcaominh-gif/mono-occupancy-world-model/releases/tag/v1.0); the full list with sizes and checksums is in [release/CHECKPOINTS.md](release/CHECKPOINTS.md). Planned assets (all trained on nuScenes, CC BY-NC-SA 4.0, non-commercial):
+
+| Asset | What | Status |
+|---|---|---|
+| `stageA_front_r50_ema_step56000_fp32.safetensors` (212 MB) | Stage A, EMA, step 56,000; loads with `scripts/smoke_stageA.py --weights` | prepared on the Mac, checked |
+| `stageA_front_r50_ema_step77000_fp32.safetensors` | Stage A at step 77,000, the checkpoint behind 20.38 mIoU / 35.85 IoU | to be fetched from the cloud drive and slimmed |
+| `stageB_fuse1_best_step38000.pth` (2 MB) | Stage B-fuse learned fusion layer (behind 20.70 / 35.91) | to be fetched |
+| `stageC_first_design_C1fuse_final.pth` (12 MB) | first Stage C design (0.87 M parameters) | to be fetched |
+
+The Stage C VAE and the 37.5 M latent forecaster were not found in the cloud-drive checkpoint listing of 7 December; they may be in another folder (unverified), so they are not promised. The source paths are in `release/DRIVE_CHECKPOINTS_WANTED.txt`.
 
 ## Data and licences
 

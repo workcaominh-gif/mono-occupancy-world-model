@@ -25,12 +25,12 @@ Found nowhere under the local trees (`find` for `*.pt` / `*.pth` larger than 1 M
 
 | Stage | Path (relative to the cloud folder `nuscenes/`) | Note |
 |---|---|---|
-| Stage A best (20.38 / 35.85, step 77,000) | `runs/front_r50_flash3ep_*/stageA/best.pth` (run directory; wildcard because the full name carries a cloud-provider suffix) | the code default was renamed to `work/runs/front_r50_stageA/stageA/best.pth` in this repo; the Vietnam demo caption names this file and step 77,000 |
-| Stage B-fuse final (20.70 / 35.91) | `runs/front_r50_stageB_fuse/FINAL_stageB.pth` and `FINAL_stageB.txt` | copy of `fuse1/best.pth`, step 38,000, C = 48 |
-| Stage C VAE | `runs/wm_occ/vae/best.pt` (with `best.json`) | 9.4 M parameters |
-| Stage C forecaster (true-map input) | `runs/wm_occ/forecast/best.pt` and `runs/wm_occ/forecast/vae_used.pt` | 37.5 M parameters |
+| Stage A best (20.38 / 35.85, step 77,000) | `runs/front_r50_flash3ep_vast/stageA/ckpts/step_77000.pth` (212 MB; present in the cloud-drive listing of 7 December; also `best.pth`, 424 MB, which holds more than the weights) | the code default was renamed to `work/runs/front_r50_stageA/stageA/best.pth` in this repo; the Vietnam demo caption names this file and step 77,000 |
+| Stage B-fuse final (20.70 / 35.91) | `runs/front_r50_stageB_fuse/fuse1/best.pth` (2 MB; `FINAL_stageB.pth` is not in the listing) | copy of `fuse1/best.pth`, step 38,000, C = 48 |
+| Stage C VAE | `runs/wm_occ/vae/best.pt` (with `best.json`) | 9.4 M parameters; not in the cloud-drive listing of 7 December (unverified) |
+| Stage C forecaster (true-map input) | `runs/wm_occ/forecast/best.pt` and `runs/wm_occ/forecast/vae_used.pt` | 37.5 M parameters; not in the cloud-drive listing of 7 December (unverified) |
 | Stage C forecaster (camera-map input) | `runs/wm_occ/forecast_cam/` | optional |
-| Stage C first design (0.87 M) | `runs/front_r50_stageB_fuse/...` stagec folder, name unknown | optional |
+| Stage C first design (0.87 M) | `runs/front_r50_stageC_fuse/C1fuse/final.pth` (12 MB; C2fuse and C3fuse also exist) | optional |
 
 A 6-camera run on the cloud (`runs/front_r50_6cam/stageA/latest.pth`, 830 MB) is not the one-camera model and should not be released as such.
 Waymo-trained weights: none in this project.
