@@ -1,0 +1,25 @@
+{
+ "frames": 15,
+ "results": {
+  "reference_fp32": {
+   "argmax_agree_vs_fp32": 1.0,
+   "mIoU": 19.00303040945713,
+   "IoU": 34.52654422272799
+  },
+  "coreml_backbone_only": {
+   "argmax_agree_vs_fp32": 0.9994576279900307,
+   "mIoU": 18.95153670261865,
+   "IoU": 34.52364568004489
+  },
+  "coreml_encoder_only": {
+   "argmax_agree_vs_fp32": 0.9993558394475516,
+   "mIoU": 18.99028785016217,
+   "IoU": 34.507899220130575
+  },
+  "cuda_bf16_backbone": {
+   "argmax_agree_vs_fp32": 0.9985616753914311,
+   "mIoU": 18.983280297671705,
+   "IoU": 34.543961429441836
+  }
+ }
+}

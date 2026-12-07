@@ -1,0 +1,14 @@
+release/*
+!release/CHECKPOINTS.md
+!release/DRIVE_CHECKPOINTS_WANTED.txt
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.mlpackage
+*.mlmodelc
+__pycache__/
+*.pyc
+.venv/
+work/
+phone/data/

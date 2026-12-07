@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D world model (nuScenes)</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="vidpage.css">
+</head>
+<body>
+<div class="wrap">
+  <nav class="site" aria-label="Pages"><a href="https://github.com/workcaominh-gif/mono-occupancy-world-model">Repository</a> <a href="#build">Stages</a> <a href="#forecast">Forecast</a> <a href="#vn">Vietnam</a> <a href="#collision">Negative result</a></nav>
+
+  <h1>3D world model, trained on nuScenes</h1>
+  <p class="lead">The world model that actually draws the scene in 3D. From <b>one front camera</b> it fills a 3-D grid of small cubes (voxels) with what is there: road, cars, people, buildings, trees. It follows the GaussianFormer / GaussianWorld design (the scene is a set of 3-D Gaussians, here 3,800 of them, with a ResNet-50 image backbone) and is trained on nuScenes with SurroundOcc occupancy labels. We built it in three stages (26 to 27 November 2026). Research videos on held-out nuScenes scenes.</p>
+  <div class="verdict">How to read the colours: blue = car, purple = truck, yellow = bus, dark yellow = motorcycle, pink = bicycle, red = pedestrian, magenta = drivable road, dark purple = sidewalk, grey = other flat ground, white = buildings, green = vegetation. Only the front wedge (what the camera can see, about 15% of the map) is scored.</div>
+
+  <section class="block" id="build">
+    <h2>1. One camera to a 3-D map, in three stages</h2>
+    <div id="p-build"></div>
+    <div class="scroll"><table class="res">
+      <tr><th>Stage</th><th>mIoU</th><th>IoU</th><th>Notes</th></tr>
+      <tr><td>Reproduction: GaussianFormer-B, 6 cameras, released weights</td><td>19.85</td><td>31.19</td><td>Matches the published 19.85. Check that our pipeline is right; not our model.</td></tr>
+      <tr><td>A: our model, 1 front camera, single frame</td><td>20.38</td><td>35.85</td><td>Front wedge, 20 val scenes (794 frames); about 97% of GaussianWorld on the same view</td></tr>
+      <tr><td>B-fuse: A + learned memory</td><td>20.70</td><td>35.91</td><td>+0.32 mIoU (95% CI +0.17 to +0.54), IoU unchanged, flicker -27.5%</td></tr>
+      <tr><td>C: forecast +3 s, from true maps / from our camera maps</td><td>36.1 / 9.6</td><td>51.6 / 24.1</td><td>Perception, not forecasting, is the bottleneck</td></tr>
+    </table></div>
+    <p class="cap"><span class="src">Sources: <code>docs/RESULTS_V0.md</code>, <code>docs/STAGE_B_FUSE_BOOTSTRAP.md</code>, see the README footnotes. mIoU is averaged over the 16 object and surface classes; IoU ignores the class and only asks occupied or empty. Unlike the other models on this site, these are published-style 3-D mapping metrics, not collision scores. The official streaming GaussianWorld number (22.13) was not run: about 5 hours on an A100.</span></p>
+  </section>
+
+  <section class="block" id="forecast">
+    <h2>2. Looking ahead: forecasting the 3-D map</h2>
+    <p class="lead">A second model learns to roll the map forward by 0.5 to 3 s, given the car's planned motion. Top row of each panel: its forecast; bottom row: the truth. It is compared with two do-nothing baselines: <b>copy last</b> (assume nothing changes) and <b>plan warp</b> (slide the old map by the car's own motion).</p>
+    <div id="p-forecast"></div>
+  </section>
+
+  <section class="block" id="vn">
+    <h2>3. On Vietnamese roads (no ground truth)</h2>
+    <p class="lead">The Stage A model, trained only on nuScenes, run on phone video from Ho Chi Minh City and Vung Tau. There is no 3-D truth here and the camera is not calibrated, so these show behaviour, not accuracy.</p>
+    <div id="p-vn"></div>
+  </section>
+
+  <section class="block" id="collision">
+    <h2>4. Negative result: did it help a collision-warning classifier? No.</h2>
+    <p class="lead">We tried to use this 3-D map in a dashcam collision classifier (a ViT-S student scored on the Nexar collision benchmark): a corridor in front of the car, and how much of it is blocked at 0 to 5, 5 to 10, 10 to 20 and 20 to 30 m. First as extra input to the collision student (frozen features), then trained jointly.</p>
+        <div class="verdict bad"><b>Outcome.</b> The joint fusion made the collision score worse on Nexar's official test: public / private mAP <b>0.892 / 0.888</b> against <b>0.907 / 0.900</b> for the student alone. With frozen features it was a wash (private 0.899 against 0.900) and the world-model corridor alone reaches only 0.69 AP. The reasons we found: a single camera gives weak 3-D (pedestrians and bicycles are found only about 20% of the time), Nexar has no camera calibration or ego poses, and the extra branch is heavy for a phone. We dropped it on 27 November and moved on. The 3-D model stays useful as a picture of the scene and for path prediction.</div>
+    <div class="scroll"><table class="res">
+      <tr><th>Nexar official test</th><th>Public mAP</th><th>Private mAP</th></tr>
+      <tr><td>Student (ViT-S) alone</td><td>0.907</td><td>0.900</td></tr>
+      <tr><td>Student + world model, joint fine-tune</td><td>0.892</td><td>0.888</td></tr>
+    </table></div>
+    <p class="cap"><span class="src">Nexar collision benchmark: Moura, Daniel C., and Zvitia, Orly. &ldquo;Nexar Collison Dataset.&rdquo; Hugging Face, 2025, https://huggingface.co/datasets/nexar-ai/nexar_collision_prediction. Each version was scored once on the official test; differences of about 0.01 are inside the noise.</span></p>
+  </section>
+</div>
+<script src="vidpage.js"></script>
+<script>
+(function () {
+  var M = "../media/";
+  var CMAP = "<p><b>Panels.</b> Top left: the one camera the model sees. Bottom left: the lidar-based truth. Bottom middle: our model's 3-D map from that single camera. Bottom right: a top-down view where red means a false alarm (the model drew something that is not there), cyan means missed, and grey means they agree.</p>";
+  VidPage(document.getElementById("p-build"), [
+    { id: "a", title: "Stage A: one camera, one frame", sub: "nuScenes val, 3 scenes", file: M + "stageA_nuscenes_val.mp4", w: 1280, h: 720,
+      caption: "<h3>Stage A: from one camera to a 3-D map</h3><p>Every camera frame (12 per second) goes through the model, which draws the 3-D map of what is in front of the car. Truth and scores exist only at the 2 Hz keyframes. The two 3-D views are the truth (left) and our model (middle), seen from behind the car.</p>" + CMAP + "<p class='res'>Result: 20.38 mIoU and 35.85 IoU over 20 validation scenes, front wedge. It gets roads, cars and buildings right and is weakest on small things.</p>" },
+    { id: "b", title: "Stage B: add memory", sub: "A against A + learned memory", file: M + "stageB_fuse_memory.mp4", w: 1280, h: 720,
+      caption: "<h3>Stage B-fuse: Stage A plus a learned memory layer</h3><p>The frozen Stage A model next to the same model with a small learned layer that carries the map from frame to frame. Left: truth. Middle: Stage A, each frame on its own. Right: with memory. The map should flicker less and stay more accurate; the chart in the top right counts the voxels whose label changes between frames.</p><p class='res'>Result (20 scenes, paired bootstrap): mIoU 20.70 against 20.38 (+0.32, interval +0.17 to +0.54), better on 15 of 20 scenes; geometric IoU unchanged; static flicker down 27.5% (interval -30.9 to -24.2). A real but small gain: memory makes the labels steadier, it does not change the shape of the map.</p>" },
+    { id: "c", title: "Stage C: forecast, path and brake", sub: "from the fused map, front camera only", file: M + "stageC_forecast_from_fused.mp4", w: 1280, h: 720,
+      caption: "<h3>Stage C: forecast, path and brake from the fused map</h3><p>On top of the frozen Stage B model, a small module (0.87 million parameters) rolls the map forward to +1, +2 and +3 s (top row; truth below) given the car's planned motion, draws a predicted path (blue ribbon; white is the real path) and scores whether the driver will press the brake in the next 0.5 to 2 s (the real brake pedal from the nuScenes CAN bus, shown as the bar and the timeline).</p><p class='res'>Result: at +3 s the forecast scores 36.1 mIoU / 51.6 IoU when it is given the true map and only 9.6 / 24.1 (front wedge) when it works from our camera-based maps. So forecasting is fine; the weak link is seeing the scene (pedestrians and bicycles are found about 20% of the time). Brake onsets are rare (about 2% of moments), so that head is noisy.</p>" }
+  ]);
+  VidPage(document.getElementById("p-forecast"), [
+    { id: "cam", title: "Forecast from our camera maps", sub: "what the system really does", file: M + "forecast_camera_input.mp4", w: 1280, h: 720,
+      caption: "<h3>Forecast from the camera-based maps</h3><p>The model reads the last 4 keyframes (2 s) of our own camera-based maps, then forecasts the next 6 (+0.5 to +3 s) with a learned latent forecaster. The car's future motion is given as input. The small panels at the bottom left show the two baselines at +3 s.</p><p class='res'>Result (3 scenes, front wedge): mIoU / IoU at +1 s 16.2 / 32.9, at +3 s 8.2 / 23.7. Copy-last gets 10.4 / 29.8 at +1 s and 4.7 / 21.2 at +3 s; plan warp 15.0 / 29.8 and 6.4 / 15.9. So here it beats both baselines, by a little. The error is mostly the input map, not the forecast.</p>" },
+    { id: "gt", title: "Forecast from true maps", sub: "upper bound", file: M + "forecast_gt_input.mp4", w: 1280, h: 720,
+      caption: "<h3>The same forecaster, given the true past maps</h3><p>Same model and scenes, but the input is the lidar-based truth instead of our camera maps: how well can the future be predicted if the present is seen perfectly?</p><p class='res'>Result (3 scenes, whole map): mIoU / IoU at +1 s 40.0 / 57.9 and at +3 s 28.0 / 46.2, against copy-last 11.0 / 26.5 and 5.0 / 18.4. <b>Plan warp, the do-nothing baseline that only slides the old map by the car's motion, scores higher</b> (47.1 / 64.7 at +1 s, 35.9 / 53.1 at +3 s). So the learned forecaster does not yet beat simply moving the map.</p>" }
+  ]);
+  var VNN = "<p>Phone video; the hood is cropped out, the image is warped to nuScenes camera geometry with an assumed field of view and horizon, so distances are approximate. Left: the cropped input and the 3-D voxels in a chase view; bottom: the full frame and a top-down map. Dense motorbike traffic is common here and is outside the training data.</p>";
+  VidPage(document.getElementById("p-vn"), [
+    { id: "q1", title: "District 1, Saigon", sub: "phone drive, 75 s", file: M + "vn_q1_occupancy.mp4", w: 1280, h: 720,
+      caption: "<h3>A Ho Chi Minh City street</h3>" + VNN + "<p class='src'>Stage A checkpoint at step 77,000, 12 frames per second.</p>" },
+    { id: "vt", title: "Vung Tau highway", sub: "phone drive", file: M + "vn_vungtau_highway_occupancy.mp4", w: 1280, h: 720,
+      caption: "<h3>A highway near Vung Tau</h3>" + VNN }
+  ]);
+})();
+</script>
+</body>
+</html>

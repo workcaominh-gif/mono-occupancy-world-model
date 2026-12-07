@@ -1,0 +1,463 @@
+{
+  "calibrationSetupMs" : 1.352833,
+  "computeUnits" : "CPU + ANE",
+  "copiedOutputs" : 0,
+  "encoderIterations" : 4,
+  "fps" : 17.59060065251981,
+  "frames" : [
+    {
+      "cudaMIoU" : 5.239262282264412,
+      "frame" : "frame_000",
+      "mIoU" : 5.275939965642838,
+      "voxels" : 96420,
+      "vsCuda" : 0.9961522505704211,
+      "vsReference" : 0.9961522505704211
+    },
+    {
+      "cudaMIoU" : 11.194926061428855,
+      "frame" : "frame_001",
+      "mIoU" : 11.393776926692082,
+      "voxels" : 96896,
+      "vsCuda" : 0.9957376981505944,
+      "vsReference" : 0.9957480184940555
+    },
+    {
+      "cudaMIoU" : 4.118005140315747,
+      "frame" : "frame_002",
+      "mIoU" : 4.1905265653093196,
+      "voxels" : 97154,
+      "vsCuda" : 0.9944212281532413,
+      "vsReference" : 0.9944212281532413
+    },
+    {
+      "cudaMIoU" : 3.99441516029663,
+      "frame" : "frame_003",
+      "mIoU" : 4.255699159917165,
+      "voxels" : 97597,
+      "vsCuda" : 0.99080914372368,
+      "vsReference" : 0.99080914372368
+    },
+    {
+      "cudaMIoU" : 5.182210736703201,
+      "frame" : "frame_004",
+      "mIoU" : 5.052339896987033,
+      "voxels" : 96366,
+      "vsCuda" : 0.9957038789614594,
+      "vsReference" : 0.9957038789614594
+    },
+    {
+      "cudaMIoU" : 13.971244998678761,
+      "frame" : "frame_005",
+      "mIoU" : 14.02882727964995,
+      "voxels" : 96114,
+      "vsCuda" : 0.9966602159935077,
+      "vsReference" : 0.9966602159935077
+    },
+    {
+      "cudaMIoU" : 7.453400754110604,
+      "frame" : "frame_006",
+      "mIoU" : 7.281795898708593,
+      "voxels" : 96488,
+      "vsCuda" : 0.9930043114169638,
+      "vsReference" : 0.9930043114169638
+    },
+    {
+      "cudaMIoU" : 10.697640302193623,
+      "frame" : "frame_007",
+      "mIoU" : 10.526083341129068,
+      "voxels" : 96886,
+      "vsCuda" : 0.9949941167970605,
+      "vsReference" : 0.9949941167970605
+    },
+    {
+      "cudaMIoU" : 10.16702660002951,
+      "frame" : "frame_008",
+      "mIoU" : 10.193123882562247,
+      "voxels" : 97485,
+      "vsCuda" : 0.996163512335231,
+      "vsReference" : 0.996163512335231
+    },
+    {
+      "cudaMIoU" : 6.135842148791985,
+      "frame" : "frame_009",
+      "mIoU" : 6.238778703933828,
+      "voxels" : 96909,
+      "vsCuda" : 0.995335830521417,
+      "vsReference" : 0.995335830521417
+    },
+    {
+      "cudaMIoU" : 11.480801422302306,
+      "frame" : "frame_010",
+      "mIoU" : 11.468643381086272,
+      "voxels" : 97548,
+      "vsCuda" : 0.9955509082708001,
+      "vsReference" : 0.9955714109976627
+    },
+    {
+      "cudaMIoU" : 14.76136954281039,
+      "frame" : "frame_011",
+      "mIoU" : 14.80819057824716,
+      "voxels" : 97111,
+      "vsCuda" : 0.9946144103139706,
+      "vsReference" : 0.994604112819351
+    },
+    {
+      "cudaMIoU" : 13.883290010499206,
+      "frame" : "frame_012",
+      "mIoU" : 13.755880671164581,
+      "voxels" : 97808,
+      "vsCuda" : 0.9945607721249795,
+      "vsReference" : 0.9945607721249795
+    },
+    {
+      "cudaMIoU" : 13.812540778702711,
+      "frame" : "frame_013",
+      "mIoU" : 14.064449596804248,
+      "voxels" : 95903,
+      "vsCuda" : 0.9949845156043086,
+      "vsReference" : 0.9949845156043086
+    },
+    {
+      "cudaMIoU" : 11.422132749601795,
+      "frame" : "frame_014",
+      "mIoU" : 11.465911824056423,
+      "voxels" : 96123,
+      "vsCuda" : 0.9891805291137397,
+      "vsReference" : 0.9891805291137397
+    },
+    {
+      "cudaMIoU" : 13.601998966748512,
+      "frame" : "frame_015",
+      "mIoU" : 13.873672366864001,
+      "voxels" : 96731,
+      "vsCuda" : 0.9936008104950843,
+      "vsReference" : 0.9936008104950843
+    },
+    {
+      "cudaMIoU" : 7.419119554457917,
+      "frame" : "frame_016",
+      "mIoU" : 7.490513918583345,
+      "voxels" : 96576,
+      "vsCuda" : 0.9937872763419483,
+      "vsReference" : 0.9937872763419483
+    },
+    {
+      "cudaMIoU" : 13.549199549844243,
+      "frame" : "frame_017",
+      "mIoU" : 13.437538417670126,
+      "voxels" : 97329,
+      "vsCuda" : 0.9953045854781206,
+      "vsReference" : 0.9953045854781206
+    },
+    {
+      "cudaMIoU" : 16.503346638855128,
+      "frame" : "frame_018",
+      "mIoU" : 16.66051551865001,
+      "voxels" : 97501,
+      "vsCuda" : 0.9930051999466672,
+      "vsReference" : 0.9930051999466672
+    },
+    {
+      "cudaMIoU" : 11.284933676944432,
+      "frame" : "frame_019",
+      "mIoU" : 11.186107691679053,
+      "voxels" : 97366,
+      "vsCuda" : 0.9947928434977302,
+      "vsReference" : 0.9948031140233757
+    },
+    {
+      "cudaMIoU" : 7.251797188450315,
+      "frame" : "frame_020",
+      "mIoU" : 7.278793138304736,
+      "voxels" : 96420,
+      "vsCuda" : 0.9959240821406348,
+      "vsReference" : 0.9959137108483717
+    },
+    {
+      "cudaMIoU" : 4.304910649678287,
+      "frame" : "frame_021",
+      "mIoU" : 4.311960907206504,
+      "voxels" : 97112,
+      "vsCuda" : 0.9936362138561661,
+      "vsReference" : 0.9936362138561661
+    },
+    {
+      "cudaMIoU" : 5.288480646836813,
+      "frame" : "frame_022",
+      "mIoU" : 5.328872378550735,
+      "voxels" : 96419,
+      "vsCuda" : 0.9940260736991672,
+      "vsReference" : 0.9940157022993393
+    },
+    {
+      "cudaMIoU" : 5.622228621244705,
+      "frame" : "frame_023",
+      "mIoU" : 5.395921780768604,
+      "voxels" : 97063,
+      "vsCuda" : 0.9960128988388984,
+      "vsReference" : 0.9960128988388984
+    },
+    {
+      "cudaMIoU" : 6.305227858142685,
+      "frame" : "frame_024",
+      "mIoU" : 6.394557351801418,
+      "voxels" : 97508,
+      "vsCuda" : 0.9961746728473562,
+      "vsReference" : 0.9961849284161299
+    },
+    {
+      "cudaMIoU" : 10.972181953755515,
+      "frame" : "frame_025",
+      "mIoU" : 10.967588460804402,
+      "voxels" : 97846,
+      "vsCuda" : 0.9922122519060564,
+      "vsReference" : 0.9922020317642009
+    },
+    {
+      "cudaMIoU" : 10.086069645037163,
+      "frame" : "frame_026",
+      "mIoU" : 9.990186847685074,
+      "voxels" : 97701,
+      "vsCuda" : 0.9934494017461438,
+      "vsReference" : 0.9934289311266006
+    },
+    {
+      "cudaMIoU" : 5.09498145771529,
+      "frame" : "frame_027",
+      "mIoU" : 4.995691730292277,
+      "voxels" : 96420,
+      "vsCuda" : 0.9897531632441402,
+      "vsReference" : 0.9897531632441402
+    },
+    {
+      "cudaMIoU" : 8.182834899032986,
+      "frame" : "frame_028",
+      "mIoU" : 8.428186141188473,
+      "voxels" : 96419,
+      "vsCuda" : 0.99573735467076,
+      "vsReference" : 0.99573735467076
+    },
+    {
+      "cudaMIoU" : 4.6457980252455044,
+      "frame" : "frame_029",
+      "mIoU" : 4.412997260996489,
+      "voxels" : 96419,
+      "vsCuda" : 0.9926674203217208,
+      "vsReference" : 0.9926777917215487
+    },
+    {
+      "cudaMIoU" : 10.815050757976092,
+      "frame" : "frame_030",
+      "mIoU" : 10.820090275334323,
+      "voxels" : 97360,
+      "vsCuda" : 0.9948027937551356,
+      "vsReference" : 0.9948027937551356
+    },
+    {
+      "cudaMIoU" : 11.076103356802616,
+      "frame" : "frame_031",
+      "mIoU" : 11.125691083062582,
+      "voxels" : 97073,
+      "vsCuda" : 0.9947874280180895,
+      "vsReference" : 0.9947771264924335
+    },
+    {
+      "cudaMIoU" : 9.717442014256267,
+      "frame" : "frame_032",
+      "mIoU" : 9.617436696966132,
+      "voxels" : 97921,
+      "vsCuda" : 0.9930045649043617,
+      "vsReference" : 0.99301477721837
+    },
+    {
+      "cudaMIoU" : 5.3578804811638125,
+      "frame" : "frame_033",
+      "mIoU" : 5.463892774269073,
+      "voxels" : 97155,
+      "vsCuda" : 0.9973032782666873,
+      "vsReference" : 0.9973032782666873
+    },
+    {
+      "cudaMIoU" : 4.306797261299914,
+      "frame" : "frame_034",
+      "mIoU" : 4.548098973081034,
+      "voxels" : 97761,
+      "vsCuda" : 0.9929317416965866,
+      "vsReference" : 0.9929317416965866
+    },
+    {
+      "cudaMIoU" : 6.200811109533877,
+      "frame" : "frame_035",
+      "mIoU" : 6.491618819871701,
+      "voxels" : 95804,
+      "vsCuda" : 0.9931109348252682,
+      "vsReference" : 0.9931109348252682
+    },
+    {
+      "cudaMIoU" : 10.72542579894168,
+      "frame" : "frame_036",
+      "mIoU" : 10.632246737578368,
+      "voxels" : 96701,
+      "vsCuda" : 0.9922958397534669,
+      "vsReference" : 0.9922958397534669
+    },
+    {
+      "cudaMIoU" : 8.978161996285575,
+      "frame" : "frame_037",
+      "mIoU" : 8.809794594061955,
+      "voxels" : 95902,
+      "vsCuda" : 0.9955996746678901,
+      "vsReference" : 0.9955996746678901
+    },
+    {
+      "cudaMIoU" : 7.372692898996111,
+      "frame" : "frame_038",
+      "mIoU" : 7.396358365229677,
+      "voxels" : 95926,
+      "vsCuda" : 0.9946729770865042,
+      "vsReference" : 0.9946729770865042
+    },
+    {
+      "cudaMIoU" : 7.523948061236984,
+      "frame" : "frame_039",
+      "mIoU" : 7.551074329507634,
+      "voxels" : 95746,
+      "vsCuda" : 0.995226954650847,
+      "vsReference" : 0.995226954650847
+    }
+  ],
+  "iterations" : 100,
+  "loadSeconds" : 13.211513996124268,
+  "machine" : "arm64",
+  "os" : "Version 27.0.1 (Build 26A434)",
+  "placement" : {
+    "backbone" : {
+      "ANE" : 132
+    },
+    "stepA0" : {
+      "ANE" : 70
+    },
+    "stepA1" : {
+      "ANE" : 71
+    },
+    "stepA2" : {
+      "ANE" : 71
+    },
+    "stepA3" : {
+      "ANE" : 71
+    },
+    "stepB0" : {
+      "ANE" : 11
+    },
+    "stepB1" : {
+      "ANE" : 11
+    },
+    "stepB2" : {
+      "ANE" : 11
+    },
+    "stepB3" : {
+      "ANE" : 11
+    },
+    "stepC0" : {
+      "ANE" : 14
+    },
+    "stepC1" : {
+      "ANE" : 14
+    },
+    "stepC2" : {
+      "ANE" : 14
+    },
+    "stepC3" : {
+      "ANE" : 14
+    }
+  },
+  "splatMultiplier" : 5,
+  "stages" : [
+    {
+      "medianMs" : 0.0445,
+      "name" : "image to pixel buffer",
+      "p90Ms" : 0.052458,
+      "unit" : "CPU"
+    },
+    {
+      "medianMs" : 11.911458,
+      "name" : "backbone + FPN",
+      "p90Ms" : 12.018833,
+      "unit" : "Core ML"
+    },
+    {
+      "gpuMedianMs" : 0.04624994471669197,
+      "medianMs" : 0.618417,
+      "name" : "feature layout",
+      "p90Ms" : 0.66625,
+      "unit" : "GPU"
+    },
+    {
+      "medianMs" : 0.420418,
+      "name" : "anchor to fp16",
+      "p90Ms" : 0.45608499999999996,
+      "unit" : "CPU"
+    },
+    {
+      "medianMs" : 9.422333,
+      "name" : "step A: embed, offsets, weights",
+      "p90Ms" : 9.832374,
+      "unit" : "Core ML"
+    },
+    {
+      "gpuMedianMs" : 4.054374992847443,
+      "medianMs" : 6.243751,
+      "name" : "deformable geometry + sampling",
+      "p90Ms" : 6.780959,
+      "unit" : "GPU"
+    },
+    {
+      "medianMs" : 5.196749,
+      "name" : "step B: projection + FFN",
+      "p90Ms" : 5.471792000000001,
+      "unit" : "Core ML"
+    },
+    {
+      "medianMs" : 4.041876,
+      "name" : "sparse neighbour lists",
+      "p90Ms" : 4.1824580000000005,
+      "unit" : "CPU"
+    },
+    {
+      "gpuMedianMs" : 9.534000186249614,
+      "medianMs" : 11.709333,
+      "name" : "sparse conv block",
+      "p90Ms" : 12.90225,
+      "unit" : "GPU"
+    },
+    {
+      "medianMs" : 3.766543,
+      "name" : "step C: refine MLP",
+      "p90Ms" : 4.037375,
+      "unit" : "Core ML"
+    },
+    {
+      "medianMs" : 0.608208,
+      "name" : "anchor update fp32",
+      "p90Ms" : 0.6516660000000001,
+      "unit" : "CPU"
+    },
+    {
+      "medianMs" : 1.240667,
+      "name" : "Gaussians + tile binning",
+      "p90Ms" : 1.299459,
+      "unit" : "CPU"
+    },
+    {
+      "gpuMedianMs" : 0.9482915047556162,
+      "medianMs" : 1.506666,
+      "name" : "splat + argmax",
+      "p90Ms" : 1.564459,
+      "unit" : "GPU"
+    }
+  ],
+  "thermalAfter" : "nominal",
+  "thermalBefore" : "nominal",
+  "totalMedianMs" : 56.848542,
+  "totalP90Ms" : 58.994917
+}

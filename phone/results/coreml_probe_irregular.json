@@ -1,0 +1,82 @@
+[
+ {
+  "name": "deformable_sampling",
+  "converted": true,
+  "CPU_AND_NE": {
+   "ms": 77.19000009819865,
+   "rel_rms": 0.005956372782307237,
+   "ops": {
+    "CPU": 4,
+    "NeuralEngine": 36
+   }
+  },
+  "CPU_AND_GPU": {
+   "ms": 9.667250094935298,
+   "rel_rms": 0.005906792837451063,
+   "ops": {
+    "GPU": 40
+   }
+  },
+  "CPU_ONLY": {
+   "ms": 46.867291908711195,
+   "rel_rms": 0.005917565040578046,
+   "ops": {
+    "CPU": 40
+   }
+  },
+  "note": "one of 4 per frame"
+ },
+ {
+  "name": "sparse_conv_gather",
+  "converted": true,
+  "CPU_AND_NE": {
+   "ms": 21.195709006860852,
+   "rel_rms": 0.0006380027995650162,
+   "ops": {
+    "CPU": 8,
+    "NeuralEngine": 3
+   }
+  },
+  "CPU_AND_GPU": {
+   "ms": 10.843832977116108,
+   "rel_rms": 0.00041581982599311,
+   "ops": {
+    "GPU": 11
+   }
+  },
+  "CPU_ONLY": {
+   "ms": 19.378000171855092,
+   "rel_rms": 0.001698650362398482,
+   "ops": {
+    "CPU": 11
+   }
+  },
+  "note": "one of 12 per frame; 7.8 GMAC of which ~0.3 GMAC are real neighbour pairs"
+ },
+ {
+  "name": "splat_scatter_add_400k_pairs",
+  "converted": true,
+  "CPU_AND_NE": {
+   "ms": 97.53483301028609,
+   "rel_rms": 0.0003557085665014649,
+   "ops": {
+    "CPU": 3
+   }
+  },
+  "CPU_AND_GPU": {
+   "ms": 88.97299994714558,
+   "rel_rms": 0.0003557085665014649,
+   "ops": {
+    "CPU": 3
+   }
+  },
+  "CPU_ONLY": {
+   "ms": 85.47829114831984,
+   "rel_rms": 0.0003557085665014649,
+   "ops": {
+    "CPU": 3
+   }
+  },
+  "note": "cut-down size (the real frame has millions of pairs, plus the exp() per pair); duplicate indices must accumulate"
+ }
+]

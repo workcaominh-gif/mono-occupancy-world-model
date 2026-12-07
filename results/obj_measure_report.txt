@@ -1,0 +1,66 @@
+
+=== gt-input, full ===
+ +1s: moving mIoU / dyn binary IoU / dyn voxels pred:gt
+   model       39.6 /  43.8 / 0.93   bicy 32 bus 41 car 44 cons 53 moto 29 pede 26 trai 46 truc 46
+   copy_last   12.9 /  16.5 / 0.99   bicy 8 bus 20 car 16 cons 12 moto 7 pede 8 trai 18 truc 14
+   plan_warp   42.8 /  43.7 / 0.96   bicy 39 bus 39 car 42 cons 59 moto 33 pede 28 trai 54 truc 48
+   vae_recon   85.7 /  89.0 / 1.03   bicy 84 bus 84 car 91 cons 81 moto 87 pede 90 trai 83 truc 86
+ +2s: moving mIoU / dyn binary IoU / dyn voxels pred:gt
+   model       33.3 /  37.3 / 0.85   bicy 24 bus 33 car 37 cons 46 moto 27 pede 20 trai 39 truc 39
+   copy_last    9.0 /  12.1 / 1.00   bicy 6 bus 13 car 12 cons 7 moto 5 pede 6 trai 13 truc 10
+   plan_warp   36.3 /  37.8 / 0.93   bicy 30 bus 30 car 36 cons 53 moto 30 pede 23 trai 46 truc 41
+   vae_recon   85.6 /  89.0 / 1.03   bicy 83 bus 84 car 91 cons 81 moto 87 pede 90 trai 84 truc 87
+ +3s: moving mIoU / dyn binary IoU / dyn voxels pred:gt
+   model       29.2 /  33.3 / 0.80   bicy 19 bus 29 car 33 cons 41 moto 23 pede 17 trai 35 truc 36
+   copy_last    7.5 /  10.1 / 1.01   bicy 5 bus 10 car 10 cons 6 moto 4 pede 5 trai 11 truc 8
+   plan_warp   32.0 /  33.8 / 0.89   bicy 25 bus 26 car 32 cons 47 moto 27 pede 21 trai 41 truc 38
+   vae_recon   85.5 /  88.9 / 1.03   bicy 84 bus 84 car 91 cons 81 moto 86 pede 90 trai 83 truc 86
+ counts at +3s (pred/gt) model: {'bicy': 0.65, 'bus': 0.67, 'car': 0.81, 'cons': 1.03, 'moto': 0.8, 'pede': 0.62, 'trai': 0.96, 'truc': 0.79}
+
+=== gt-input, wedge ===
+ +1s: moving mIoU / dyn binary IoU / dyn voxels pred:gt
+   model       35.4 /  38.7 / 0.79   bicy 20 bus 41 car 38 cons 48 moto 29 pede 25 trai 44 truc 38
+   copy_last   11.7 /  15.8 / 0.99   bicy 3 bus 22 car 15 cons 8 moto 7 pede 7 trai 19 truc 13
+   plan_warp   37.7 /  37.0 / 0.84   bicy 29 bus 37 car 35 cons 51 moto 32 pede 27 trai 52 truc 39
+   vae_recon   85.2 /  88.5 / 1.03   bicy 83 bus 83 car 90 cons 79 moto 87 pede 88 trai 84 truc 86
+ +2s: moving mIoU / dyn binary IoU / dyn voxels pred:gt
+   model       27.7 /  29.9 / 0.64   bicy 17 bus 29 car 30 cons 39 moto 27 pede 16 trai 35 truc 29
+   copy_last    8.1 /  11.0 / 1.03   bicy 3 bus 14 car 10 cons 5 moto 6 pede 5 trai 14 truc 8
+   plan_warp   29.5 /  29.0 / 0.71   bicy 22 bus 26 car 28 cons 41 moto 28 pede 20 trai 42 truc 30
+   vae_recon   85.1 /  88.8 / 1.03   bicy 82 bus 84 car 90 cons 79 moto 87 pede 89 trai 83 truc 87
+ +3s: moving mIoU / dyn binary IoU / dyn voxels pred:gt
+   model       22.2 /  24.2 / 0.53   bicy 12 bus 23 car 24 cons 30 moto 22 pede 13 trai 30 truc 25
+   copy_last    6.9 /   8.7 / 1.08   bicy 3 bus 12 car 7 cons 5 moto 3 pede 4 trai 13 truc 7
+   plan_warp   23.7 /  23.1 / 0.58   bicy 18 bus 20 car 21 cons 31 moto 24 pede 17 trai 34 truc 25
+   vae_recon   85.1 /  88.8 / 1.03   bicy 84 bus 84 car 90 cons 77 moto 87 pede 89 trai 84 truc 86
+ counts at +3s (pred/gt) model: {'bicy': 0.36, 'bus': 0.46, 'car': 0.54, 'cons': 0.59, 'moto': 0.65, 'pede': 0.41, 'trai': 0.7, 'truc': 0.52}
+
+=== cam-input, full ===
+ +1s: moving mIoU / dyn binary IoU / dyn voxels pred:gt
+   model        5.4 /   9.5 / 0.42   bicy 2 bus 12 car 11 cons 1 moto 5 pede 2 trai 4 truc 7
+   copy_last    2.7 /   4.9 / 0.30   bicy 0 bus 8 car 5 cons 0 moto 1 pede 1 trai 2 truc 3
+   plan_warp    5.1 /   7.5 / 0.30   bicy 2 bus 10 car 8 cons 2 moto 5 pede 3 trai 4 truc 6
+ +2s: moving mIoU / dyn binary IoU / dyn voxels pred:gt
+   model        4.7 /   8.8 / 0.39   bicy 1 bus 9 car 11 cons 1 moto 4 pede 2 trai 4 truc 6
+   copy_last    1.6 /   3.3 / 0.30   bicy 0 bus 5 car 3 cons 0 moto 1 pede 1 trai 1 truc 2
+   plan_warp    4.5 /   7.0 / 0.30   bicy 2 bus 9 car 7 cons 2 moto 5 pede 3 trai 4 truc 6
+ +3s: moving mIoU / dyn binary IoU / dyn voxels pred:gt
+   model        4.1 /   8.1 / 0.36   bicy 0 bus 7 car 10 cons 1 moto 4 pede 1 trai 4 truc 5
+   copy_last    1.3 /   2.5 / 0.31   bicy 0 bus 4 car 3 cons 0 moto 0 pede 1 trai 1 truc 1
+   plan_warp    4.2 /   6.7 / 0.31   bicy 2 bus 7 car 7 cons 2 moto 5 pede 2 trai 4 truc 5
+ counts at +3s (pred/gt) model: {'bicy': 0.05, 'bus': 0.29, 'car': 0.4, 'cons': 1.16, 'moto': 0.18, 'pede': 0.11, 'trai': 0.17, 'truc': 0.26}
+
+=== cam-input, wedge ===
+ +1s: moving mIoU / dyn binary IoU / dyn voxels pred:gt
+   model       10.9 /  18.1 / 0.84   bicy 3 bus 21 car 18 cons 5 moto 8 pede 6 trai 11 truc 15
+   copy_last    6.5 /  12.2 / 1.20   bicy 1 bus 16 car 12 cons 2 moto 2 pede 4 trai 6 truc 9
+   plan_warp   10.8 /  16.6 / 1.01   bicy 3 bus 20 car 16 cons 5 moto 8 pede 8 trai 12 truc 15
+ +2s: moving mIoU / dyn binary IoU / dyn voxels pred:gt
+   model        8.0 /  14.0 / 0.68   bicy 1 bus 14 car 14 cons 5 moto 7 pede 4 trai 8 truc 10
+   copy_last    3.8 /   8.1 / 1.25   bicy 0 bus 11 car 8 cons 0 moto 1 pede 2 trai 3 truc 5
+   plan_warp    8.0 /  12.8 / 0.85   bicy 2 bus 13 car 12 cons 5 moto 7 pede 5 trai 9 truc 11
+ +3s: moving mIoU / dyn binary IoU / dyn voxels pred:gt
+   model        6.2 /  10.8 / 0.55   bicy 0 bus 9 car 11 cons 5 moto 7 pede 3 trai 7 truc 9
+   copy_last    3.0 /   6.2 / 1.31   bicy 0 bus 9 car 6 cons 0 moto 1 pede 2 trai 3 truc 4
+   plan_warp    6.5 /   9.7 / 0.70   bicy 2 bus 9 car 9 cons 5 moto 7 pede 3 trai 7 truc 10
+ counts at +3s (pred/gt) model: {'bicy': 0.04, 'bus': 0.52, 'car': 0.64, 'cons': 0.46, 'moto': 0.27, 'pede': 0.24, 'trai': 0.42, 'truc': 0.48}

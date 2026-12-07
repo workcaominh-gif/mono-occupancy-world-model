@@ -1,0 +1,61 @@
+{
+  "mode": "base",
+  "extra": {
+    "protocol": "official_full",
+    "gw_commit": "b43629eaecffd5a7cbaac1a55517766e6263e4fc",
+    "seconds": "1909",
+    "gpu": "NVIDIA A100-SXM4-40GB, 40960 MiB",
+    "ckpt": "out/ckpt_base.pth",
+    "scenes": "all"
+  },
+  "ours": {
+    "mIoU": 19.85,
+    "IoU": 31.19,
+    "per_class": {
+      "barrier": 18.8,
+      "bicycle": 12.08,
+      "bus": 26.4,
+      "car": 29.99,
+      "const_veh": 11.19,
+      "motorcycle": 16.26,
+      "pedestrian": 12.79,
+      "traffic_cone": 8.15,
+      "trailer": 13.13,
+      "truck": 21.42,
+      "driveable_surface": 39.84,
+      "other_flat": 23.34,
+      "sidewalk": 25.32,
+      "terrain": 24.16,
+      "manmade": 13.11,
+      "vegetation": 21.69
+    }
+  },
+  "paper_table1": {
+    "ref": "GaussianFormer_B_single_frame",
+    "mIoU": 19.73,
+    "IoU": 30.68,
+    "per_class": {
+      "barrier": 19.36,
+      "bicycle": 13.19,
+      "bus": 26.9,
+      "car": 29.79,
+      "const_veh": 10.2,
+      "motorcycle": 15.17,
+      "pedestrian": 12.55,
+      "traffic_cone": 9.29,
+      "trailer": 12.96,
+      "truck": 21.45,
+      "driveable_surface": 39.55,
+      "other_flat": 23.03,
+      "sidewalk": 25.07,
+      "terrain": 23.65,
+      "manmade": 12.35,
+      "vegetation": 21.18
+    }
+  },
+  "readme_ckpt_mIoU": 19.85,
+  "delta_mIoU_vs_readme": 0.0,
+  "delta_mIoU_vs_paper_table": 0.12,
+  "comparable_to_paper": true,
+  "pass": true
+}

@@ -1,0 +1,9 @@
+# Self-contained pure-PyTorch Stage A model (phone/gwphone) and its tests; no GaussianWorld clone, no CUDA.
+# Checked with Python 3.11, torch 2.15.0, torchvision, numpy, pytest, safetensors 0.8.0 (loading the release weights).
+torch>=2.0
+torchvision
+numpy
+safetensors
+pytest
+# only for phone/coreml (Core ML conversion on a Mac):
+coremltools

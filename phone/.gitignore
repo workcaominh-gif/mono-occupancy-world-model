@@ -1,0 +1,12 @@
+data/
+build/
+__pycache__/
+*.pyc
+*.pth
+*.npz
+*.mlpackage/
+*.mlmodelc/
+.venv/
+ios/Resources/
+ios/*.xcodeproj/
+ios/OccBench/Info.plist

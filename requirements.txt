@@ -1,0 +1,31 @@
+# Training / evaluation stack (Python 3.8, CUDA 11.8), pinned as in colab_setup.sh. Install with `bash colab_setup.sh env`
+# (that script also builds the two custom CUDA ops of GaussianWorld and clones GaussianWorld at the pinned commit).
+torch==2.0.0
+torchvision==0.15.1
+numpy==1.23.5
+mmengine==0.10.4
+mmcv==2.0.1
+mmdet==3.0.0
+mmsegmentation==1.0.0
+mmdet3d==1.1.1
+opencv-python-headless==4.8.1.78
+yapf==0.40.1
+matplotlib==3.7.2
+timm==0.9.12
+setuptools==69.5.1
+spconv-cu118
+addict
+pyyaml
+Pillow
+scipy
+prettytable
+terminaltables
+pycocotools
+shapely
+six
+tqdm
+rich
+termcolor
+pyquaternion
+zstandard
+pynvml

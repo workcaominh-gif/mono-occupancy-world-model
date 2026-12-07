@@ -1,0 +1,183 @@
+{
+ "calibrationSetupMs": 6.171167,
+ "computeUnits": "CPU + ANE",
+ "copiedOutputs": 0,
+ "encoderIterations": 3,
+ "fps": 8.680222738334763,
+ "frames": [
+  {
+   "cudaMIoU": 5.239262282264412,
+   "frame": "frame_000",
+   "mIoU": 5.145481150302204,
+   "voxels": 96420,
+   "vsCuda": 0.9936942543040863,
+   "vsReference": 0.9936942543040863
+  },
+  {
+   "cudaMIoU": 11.194926061428855,
+   "frame": "frame_001",
+   "mIoU": 11.014303416314753,
+   "voxels": 96896,
+   "vsCuda": 0.9915682793923382,
+   "vsReference": 0.9915785997357992
+  },
+  {
+   "cudaMIoU": 4.118005140315747,
+   "frame": "frame_002",
+   "mIoU": 4.1042214257898735,
+   "voxels": 97154,
+   "vsCuda": 0.9933507627066307,
+   "vsReference": 0.9933507627066307
+  },
+  {
+   "cudaMIoU": 3.99441516029663,
+   "frame": "frame_003",
+   "mIoU": 3.7227098884737333,
+   "voxels": 97597,
+   "vsCuda": 0.9864749941084254,
+   "vsReference": 0.9864749941084254
+  },
+  {
+   "cudaMIoU": 5.182210736703201,
+   "frame": "frame_004",
+   "mIoU": 5.109741348954308,
+   "voxels": 96366,
+   "vsCuda": 0.9918435962891476,
+   "vsReference": 0.9918435962891476
+  }
+ ],
+ "iterations": 100,
+ "loadSeconds": 0.1895279884338379,
+ "machine": "iPhone16,1",
+ "os": "Version 27.2 (Build 24B115)",
+ "placement": {
+  "backbone": {
+   "ANE": 132
+  },
+  "stepA0": {
+   "ANE": 70
+  },
+  "stepA1": {
+   "ANE": 71
+  },
+  "stepA2": {
+   "ANE": 71
+  },
+  "stepA3": {
+   "ANE": 71
+  },
+  "stepB0": {
+   "ANE": 11
+  },
+  "stepB1": {
+   "ANE": 11
+  },
+  "stepB2": {
+   "ANE": 11
+  },
+  "stepB3": {
+   "ANE": 11
+  },
+  "stepC0": {
+   "ANE": 14
+  },
+  "stepC1": {
+   "ANE": 14
+  },
+  "stepC2": {
+   "ANE": 14
+  },
+  "stepC3": {
+   "ANE": 14
+  }
+ },
+ "splatMultiplier": 3,
+ "stages": [
+  {
+   "medianMs": 0.333417,
+   "name": "image to pixel buffer",
+   "p90Ms": 0.388625,
+   "unit": "CPU"
+  },
+  {
+   "medianMs": 20.359916,
+   "name": "backbone + FPN",
+   "p90Ms": 20.954834,
+   "unit": "Core ML"
+  },
+  {
+   "gpuMedianMs": 0.20937499999718057,
+   "medianMs": 1.230292,
+   "name": "feature layout",
+   "p90Ms": 1.360625,
+   "unit": "GPU"
+  },
+  {
+   "medianMs": 1.48875,
+   "name": "anchor to fp16",
+   "p90Ms": 1.538707,
+   "unit": "CPU"
+  },
+  {
+   "medianMs": 12.955499,
+   "name": "step A: embed, offsets, weights",
+   "p90Ms": 13.223876,
+   "unit": "Core ML"
+  },
+  {
+   "gpuMedianMs": 13.581999999985328,
+   "medianMs": 16.564626,
+   "name": "deformable geometry + sampling",
+   "p90Ms": 18.418875,
+   "unit": "GPU"
+  },
+  {
+   "medianMs": 8.053291000000002,
+   "name": "step B: projection + FFN",
+   "p90Ms": 8.274626,
+   "unit": "Core ML"
+  },
+  {
+   "medianMs": 16.248333,
+   "name": "sparse neighbour lists",
+   "p90Ms": 16.502125,
+   "unit": "CPU"
+  },
+  {
+   "gpuMedianMs": 17.207374999998137,
+   "medianMs": 20.311333,
+   "name": "sparse conv block",
+   "p90Ms": 21.616751,
+   "unit": "GPU"
+  },
+  {
+   "medianMs": 6.119375,
+   "name": "step C: refine MLP",
+   "p90Ms": 6.2875820000000004,
+   "unit": "Core ML"
+  },
+  {
+   "medianMs": 3.963001,
+   "name": "anchor update fp32",
+   "p90Ms": 4.043749,
+   "unit": "CPU"
+  },
+  {
+   "medianMs": 4.646792,
+   "name": "Gaussians + tile binning",
+   "p90Ms": 4.90425,
+   "unit": "CPU"
+  },
+  {
+   "gpuMedianMs": 1.7768749999902411,
+   "medianMs": 2.751792,
+   "name": "splat + argmax",
+   "p90Ms": 3.477917,
+   "unit": "GPU"
+  }
+ ],
+ "thermalAfter": "fair",
+ "thermalBefore": "fair",
+ "totalMedianMs": 115.204417,
+ "totalP90Ms": 118.31125
+}

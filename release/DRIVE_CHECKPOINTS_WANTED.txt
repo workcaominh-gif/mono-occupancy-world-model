@@ -1,0 +1,13 @@
+# Checkpoints still to be copied from the owner's cloud storage into release/ (names are best guesses from code defaults and run notes; verify before upload)
+# (the Stage A run directory has a cloud-provider suffix; the code default was renamed to front_r50_stageA)
+# paths are relative to the cloud folder "nuscenes/"
+runs/front_r50_flash3ep_*/stageA/best.pth               # Stage A best, step 77,000, 20.38 mIoU / 35.85 IoU on the wedge (slim to weights-only fp32 safetensors via the `model` key)
+runs/front_r50_stageB_fuse/FINAL_stageB.pth             # Stage B-fuse final = fuse1/best.pth step 38,000, 20.70 / 35.91
+runs/front_r50_stageB_fuse/FINAL_stageB.txt             # note that goes with it
+runs/wm_occ/vae/best.pt                                 # Stage C occupancy VAE (9.4 M), key "net"
+runs/wm_occ/vae/best.json                               # its reconstruction scores
+runs/wm_occ/forecast/best.pt                            # Stage C latent forecaster (37.5 M), true-map input
+runs/wm_occ/forecast/vae_used.pt                        # the VAE copy the forecaster was trained with
+runs/wm_occ/forecast_cam/                               # optional: camera-input forecaster (look for best.pt)
+# Raw evaluation output for the final Stage C score (36.1 / 51.6 at +3 s, full grid) and for copy-last / plan-warp; not found on the Mac:
+runs/wm_occ/forecast/  (look for eval json written by forecast_eval.py --out)
